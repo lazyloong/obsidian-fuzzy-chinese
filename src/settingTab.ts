@@ -197,7 +197,7 @@ export default class SettingTab extends PluginSettingTab {
     if (file.quicklySelectHistoryFiles)
       createDropdown(
         this.containerEl, '快速选择历史文件提示',
-        { asdfjklgh: 'asdfjklgh', '1234567890': '1234567890' },
+        { asdfjklgh: 'asdfjklgh', asdfghjkl: 'asdfghjkl', '1234567890': '1234567890' },
         () => file.quicklySelectHistoryFilesHint,
         (v) => { file.quicklySelectHistoryFilesHint = v; },
         this.plugin,

@@ -226,7 +226,9 @@ export default class FileModal extends FuzzyModal<Item> {
         case 1:
           break;
         case 2:
-          let index = max(['asdfjklgh'.indexOf(query[1]), '1234567890'.indexOf(query[1])]);
+          const hint = this.plugin.settings.file.quicklySelectHistoryFilesHint;
+          const letters = hint === '1234567890' ? 'asdfjklgh' : hint;
+          let index = max([letters.indexOf(query[1]), '1234567890'.indexOf(query[1])]);
           index = min([index, matchData.length - 1]);
           if (index == -1) break;
           this.selectSuggestion(matchData[index], new MouseEvent('click'));
